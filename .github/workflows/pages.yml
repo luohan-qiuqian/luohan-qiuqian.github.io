@@ -22,6 +22,7 @@ jobs:
         run: |
           cat site.zip.* > /tmp/site.zip
           unzip -q /tmp/site.zip -d _site
+          if [ -f update.zip ]; then unzip -qo update.zip -d _site; fi
           test -f _site/index.html
           test "$(ls _site/assets/statues | wc -l)" -eq 109
       - uses: actions/configure-pages@v5
